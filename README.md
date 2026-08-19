@@ -42,8 +42,11 @@ python -m pytest -q
 
 ## Design notes
 
-- `Movie` is a frozen, slotted dataclass — immutable and light on memory.
-- Parsing and ranking are separate functions, so each is easy to test on its own.
-- CSV booleans come in as strings, so they're normalized explicitly (`bool("false")` is `True`).
-- For a large table the top-N should be a SQL query (`ORDER BY rating DESC LIMIT 10`) with an
-  index on `(certified_fresh, rating)`; the in-memory version is fine for this sample.
+`Movie` is a frozen, slotted dataclass: immutable and light on memory.
+
+Parsing and ranking are separate functions, so each is easy to test on its own.
+
+CSV booleans come in as strings, so they're normalized explicitly (`bool("false")` is `True`).
+
+For a large table the top-N should be a SQL query (`ORDER BY rating DESC LIMIT 10`) with an
+index on `(certified_fresh, rating)`; the in-memory version is fine for this sample.
