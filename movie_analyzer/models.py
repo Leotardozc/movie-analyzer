@@ -1,7 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
-@dataclass(fronzen=True, slots=True)
+@dataclass(frozen=True, slots=True)
 
 class Movie:
     id: int
@@ -10,7 +10,7 @@ class Movie:
     certified_fresh: bool
 
     @classmethod
-    def from_dict(cls, data: dict) -> Movie:
+    def from_row(cls, row: list) -> Movie:
         # coerce csv strings to proper types
         movie_id, rating, title, certified_fresh = row
         return cls(int(movie_id), float(rating), str(title), bool(certified_fresh))
