@@ -1,0 +1,13 @@
+id,rating,movie_title,certified_fresh
+1,9.0,Interstellar,true
+2,8.5,Fast and the Furious,true
+3,7.2,Morbius,false
+4,9.3,The Dark Knight,true
+5,6.1,Transformers,false
+6,8.8,Parasite,true
+7,9.1,Schindler's List,true
+8,7.5,Cars 2,false
+9,8.9,Spirited Away,true
+10,6.4,Cats,false
+11,9.2,Inception,true
+12,8.1,Knives Out,true
