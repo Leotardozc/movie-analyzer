@@ -1,3 +1,5 @@
+import pytest
+
 from movie_analyzer import Movie, load_movies
 
 HEADER = "id,rating,movie_title,certified_fresh\n"
@@ -33,3 +35,11 @@ def test_load_movies_keeps_commas_and_accents_in_titles(tmp_path):
 
 def test_load_movies_with_only_a_header(tmp_path):
     assert load_movies(write_csv(tmp_path, HEADER)) == []
+
+
+@pytest.mark.parametrize("bad_row", ["2,,Cats,false", "2,good,Cats,false", "x,6.4,Cats,false"])
+def test_load_movies_reports_the_line_of_a_bad_row(tmp_path, bad_row):
+    # line 1 is the header, so the second movie is on line 3
+    path = write_csv(tmp_path, HEADER + "1,9.0,Interstellar,true\n" + bad_row + "\n")
+    with pytest.raises(ValueError, match=r"movies\.csv, line 3: bad id or rating"):
+        load_movies(path)
