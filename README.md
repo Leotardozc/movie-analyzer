@@ -68,7 +68,7 @@ The CSV file needs a header row with these columns:
 | Function | What it does |
 | --- | --- |
 | `load_movies(path)` | Reads a CSV file into a list of `Movie` objects |
-| `parse_movies(rows)` | Builds `Movie` objects from rows already in Python, with `certified_fresh` as a real boolean |
+| `parse_movies(rows)` | Builds `Movie` objects from rows already in Python, using the same true and false values as the CSV file |
 | `top_certified_fresh(movies, limit=10)` | Returns the certified-fresh movies, highest rating first |
 
 ## Project structure
@@ -94,8 +94,8 @@ python -m pytest -q
   accident and use less memory.
 - Loading, parsing and ranking are separate, so each part can be tested on its
   own.
-- `bool("false")` is `True` in Python, so `load_movies` compares the text
-  with a list of accepted values instead.
+- `bool("false")` is `True` in Python, so text values are compared with a list
+  of accepted values instead.
 - Ranking happens in memory, which is fine for small files. For a large table,
   a SQL query with `ORDER BY rating DESC LIMIT 10` and an index on
   `(certified_fresh, rating)` would be a better fit.
