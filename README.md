@@ -64,7 +64,8 @@ The CSV file needs a header row with these columns:
 | `certified_fresh` | `true`, `1`, `yes` or `t` in any case; anything else is false | `true` |
 
 If a row has a missing or invalid `id` or `rating`, `load_movies` raises a
-`ValueError` that names the file and line.
+`ValueError` that names the file and line. If the header is missing a column, the
+error names the column.
 
 ## Functions
 

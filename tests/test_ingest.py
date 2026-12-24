@@ -43,3 +43,11 @@ def test_load_movies_reports_the_line_of_a_bad_row(tmp_path, bad_row):
     path = write_csv(tmp_path, HEADER + "1,9.0,Interstellar,true\n" + bad_row + "\n")
     with pytest.raises(ValueError, match=r"movies\.csv, line 3: bad id or rating"):
         load_movies(path)
+
+
+def test_load_movies_names_missing_columns(tmp_path):
+    path = write_csv(tmp_path, "id,movie_title\n1,Interstellar\n")
+    with pytest.raises(
+        ValueError, match=r"movies\.csv: missing columns: rating, certified_fresh"
+    ):
+        load_movies(path)
